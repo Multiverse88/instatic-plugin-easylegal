@@ -1,0 +1,31 @@
+{
+  "id": "easylegal.integration",
+  "name": "EasyLegal Integration",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Integration with EasyLegal API for landing page import/export and lead capture",
+  "permissions": [
+    "cms.routes",
+    "cms.routes.public",
+    "cms.hooks",
+    "editor.code",
+    "editor.commands",
+    "editor.toolbar",
+    "network.outbound",
+    "modules.register"
+  ],
+  "entrypoints": {
+    "server": "server/index.js",
+    "editor": "editor/index.js",
+    "modules": "modules/index.js"
+  },
+  "settings": [
+    { "id": "apiBaseUrl", "type": "url", "label": "EasyLegal API URL", "default": "https://api.easylegal.my.id" },
+    { "id": "apiKey", "type": "password", "label": "API Key (Optional)", "secret": true }
+  ],
+  "networkAllowedHosts": [
+    "api.easylegal.my.id",
+    "easylegal.my.id",
+    "easylegal.biz.id"
+  ]
+}
